@@ -1,0 +1,17 @@
+'CollatzResearch.trit_block_concatenate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResearch.trit_block_decode' depends on axioms: [propext, Quot.sound]
+'CollatzResearch.trit_block_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResearch.trit_block_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResearch.trit_lattice_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResearch.trit_strip_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResearch.trit_strip_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking fourier_carries.py
+Checked the phase of pair swaps at every position through n=12
+Exit time equals 1+floor(Bin(s,1/2)/2) on every fair tape through s=16
+Exit residue masses checked at s=100,500,3000 and 2<=M<=8
+Centered walks, 2500 samples with 31 rows: {'groups': 10974, 'retained': 3375, 'wrap controls': 189, 'exits': 146871}
+Checking trit_blocks.py
+Lattice boxes (singleton, spaced, short vector): [251, 533, 466]
+Fixed-clock words decoded: 59278
+Colliding pairs after a block omission: 2907
+Integer interval paths matched, all trit classes: 59121

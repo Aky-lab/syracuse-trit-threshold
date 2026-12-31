@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{155764}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1}{#2, rStation #1}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{\bfseries\color{ink}A Sharp Threshold for Forgetting Initial Ternary Digits in Syracuse Orbits}
+\author{Akram Younso\\ \small Project director and contact person\\
+\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\begin{abstract}
+Let $x$ be a uniform odd integer from any positive interval of length at least $2^{(2+\epsilon)n}$. Observe the exact integer reached after $n$ Syracuse steps and the total number of halvings. The initial $h$ ternary digits, counted from the units place, are asymptotically uniform and independent of these two observations in total variation whenever $h/n$ stays below $2/\log_2 3-1$ by a fixed margin. The error beats every inverse power of $n$. We give a Gaussian lower bound throughout the square-root window at this threshold. Above it by more than order $\sqrt n$, the distance tends to one.
+\end{abstract}
+\section{The statistical question}
+For odd $x>0$ put $A(x)=(3x+1)2^{-v_2(3x+1)}$. Let $s$ sum the $n$ valuations in the iteration and $y=A^n(x)$. Write $\theta=\log_2 3$, $\rho_*=2/\theta-1$, $q=3^h$, $R=3^n$, $Q=Rq$. Set
+\[
+ d_h=\|\mathcal L(x\bmod q,s,y)-U_q\otimes\mathcal L(s,y)\|_{\rm TV},
+\]
+where $U_q$ is uniform and total variation is the supremum over events.
+\begin{theorem}
+Take $x$ uniformly among odd integers in an interval $I\subset(0,\infty)$ of length $Y\ge2^{(2+\epsilon)n}$ for fixed $\epsilon>0$. Uniformly in the location and length,
+\begin{enumerate}
+\item $d_h\ll_{\rho,\epsilon,D} n^{-D}$ for every fixed $D>0$ and $0\le h\le\rho n$, $\rho<\rho_*$.
+\item If $(h-\rho_* n)/\sqrt n\to t\in\R$, then $\liminf d_h\ge\Phi(\theta t/\sqrt2)$, where $\Phi$ is the standard normal distribution function. For $t=+\infty$, $d_h\to1$.
+\end{enumerate}
+\end{theorem}
+The endpoint test can depend on the clock and on the proposed starting class. This averaged comparison allows exceptional individual classes. It makes no prediction about convergence to the cycle of one.
+
+Tao's primitive-frequency estimate \cite[Proposition 1.17]{tao} concerns the offset at precision $3^n$. See also the division-sum work \cite{clock} and carry geometry in \cite{carry,eff}. We need a conductor as large as $3^{n+h}$, together with a square sum over frequencies. We obtain the former by a divisibility test at a random exit time and the latter by omitting one block selected separately at each frequency. The use of the Subspace Theorem makes our upper bound ineffective.
+
+\section{The word model and the lower bound}
+List the successive valuations in reverse chronological order as $a_1,\ldots,a_n$. Put
+\[
+ S_i=\sum_{j\le i}a_j,\quad X_n=\sum_{i=1}^n3^{i-1}2^{-S_i},\quad
+ W_n=2^{S_n}X_n,\qquad 2^s y=Rx+W_n .
+\]
+In the auxiliary probability model the letters are independent with mass $2^{-a}$ at $a=1,2,\ldots$. Thus $\E X_n=n/3$, and $S_n$ has mean $2n$ and variance $2n$. Each word of sum $s$ occurs on one odd progression of spacing $2^{s+1}$. Indeed a single valuation prescribes one class modulo $2^{a+1}$ and on this class its image runs through odd integers with step $2\cdot3$. Iterating, each new condition determines one subclass because powers of three are odd. Consequently the word laws agree up to exponentially small total variation. For $s\le(2+\delta)n$ there are at most $2^{(2+\delta)n}$ words by their masses, each with rounding error $O(1/Y)$. Beyond this cutoff use the geometric large-deviation bound and subtraction from total mass, with $0<\delta<\epsilon$.
+
+In the actual law test the two conditions
+\[
+ s\le \log_2 Q-n^{1/4},\qquad
+ (2^s y-R(x\bmod q))\bmod Q \ \le Q n^2 2^{-n^{1/4}}
+\]
+using least nonnegative residues. On the first event the second holds whenever $X_n\le n^2$, which fails with probability $o(1)$ by Markov and the word comparison. Under the product law, at fixed observations the recovered residue is uniform on a progression of spacing $R$ modulo $Q$. Its chance of passing is at most $n^2 2^{-n^{1/4}}+1/q$. The central limit theorem gives the stated bound. Projection to fewer digits cannot increase total variation, giving the last conclusion by taking arbitrarily large fixed $t$.
+
+\section{Cancellation at higher precision}
+Write $e_b(z)=\exp(2\pi i z/b)$ using modular inverses for dyadic arguments at odd modulus. Let $\mathcal H$ record the consecutive disjoint pair sums and the final singleton, if any.
+\begin{lemma}\label{four}
+Uniformly for $0\le h\le\rho n$, $\rho<\rho_*$, and $3\nmid\xi$,
+\[
+ \E\abs{\E(e_Q(\xi X_n)\mid\mathcal H)}\ll_{\rho,D} n^{-D}
+\]
+for every fixed $D$.
+\end{lemma}
+\begin{proof}
+Put $J=\floor{n/2}-1$, $B_j=S_{2j}$, $H_j=B_{j+1}-B_j$, $Q_j=Q/9^j$ for $0\le j\le J$. Take centered representatives
+\[
+ y_j\equiv \xi 2^{-B_j-2}\pmod{Q_j},\qquad
+ s_j=v_2(y_j),\qquad \alpha_j=y_j/Q_j .
+\]
+They are nonzero. Call a row white when $|\alpha_j|>1/100$. At $H_j=3$ the equiprobable pair choices differ in phase by $\alpha_j$ turns. Conditional independence gives a bound $\cos(\pi/100)^P$ if $P$ white rows have sum three.
+
+For $j<J$ define jumps by nonzero $\gamma_j$ in
+\[
+ 2^{H_j}y_{j+1}=y_j+\gamma_j Q_{j+1},\qquad |\gamma_j|\le2^{H_j+1}.
+\]
+A jump with $H_j\le s_j$ requires recentering, hence $|\alpha_j|\ge2^{H_j}/18$. An overshoot $H_j>s_j$ forces a jump with $v_2(\gamma_j)=s_j$. Given overshoot and the past, $H_j=\max(2,s_j+1)$ has probability at least $1/4$ since $\Pr(H_j=u)=(u-1)2^{-u}$. From a nonwhite row this choice forces the next row white by $|\alpha_{j+1}|\ge 2^{s_j-H_j}-9/(100\cdot 2^{H_j})$.
+
+Let $W$ count white rows, $L$ nonwhite overshoots, $V$ the latter with the indicated choice. Then $\E e^{W/10-P},\E e^{L/10-V}\le1$ by successive conditioning, since $e^{1/10}(3/4+e^{-1}/4)<1$. In the second estimate condition first on whether an overshoot occurs. As $V\le W$ and there are at most $W+L$ jumps, the desired expectation is
+\begin{equation}\label{few}
+ O(e^{-cU})+\Pr(\text{at most }30U\text{ jumps})
+\end{equation}
+as an upper bound for $U\ge1$. Indeed the alternatives $W>U,P\le U/20$ and $W\le U,L>29U$ both have exponentially small probability.
+
+\paragraph{One trial.}
+Set $M=\floor{(\log_2 n)/32}$. At a stopping index $j$ before seeing $H_j$, suppose $s_j=s'\ge n^{1/5}$. Write $y_j=2^{s'}v$ with $v$ odd. Continue the independent pairs indefinitely to define $t$ as the first positive index with $B_{j+t}-B_j>s'$, and put $\tau=j+t$, $d=B_\tau-B_j-s'$. For some absolute $\eta,c>0$ the joint event
+\[
+ \tau+M\le J,\qquad\text{no jumps up to }\tau-2\text{ from }j,\qquad
+ \#\{\text{jumps in }[\tau,\tau+M)\}\le\eta M
+\]
+has conditional probability $O(e^{-cM})$ given the history at $j$.
+
+Indeed $2^d y_\tau=v+c_0 Q_\tau$ with $|c_0|\le2^{d+2}$ by division at the first overshoot. For $h_i=B_{\tau+i}-B_\tau$ set $F=\sum_{i<M}2^{h_i}\gamma_{\tau+i}9^{M-i-1}$, starting at zero. Telescoping and $h_M\ge2M$ give
+\[
+ v9^{t+M}+Q_j(c_0 9^M+2^d F)\equiv0\pmod{2^{2M}}.
+\]
+For a fixed parenthesis this specifies at most one class of $t$ modulo $2^{2M-3}$, since $v_2(9^a-1)=3+v_2(a)$ for $a>0$ by repeated squaring.
+
+Realize each pair as the waiting time for two successes in fair bits. Then $t$ has law $1+\floor{\mathrm{Bin}(s',1/2)/2}$ and $\Pr(d>u)\le(u+1)2^{-u}$, since at most two further successes are required. Each class modulo $b$ costs $O(1/b+1/\sqrt{s'})$ by unimodality, comparing every selected binomial atom on either side of the mode with the preceding $2b$ atoms toward the mode, allowing two classes and the maximal atom.
+
+The $M$ future sums from $\tau$ are independent of $t$. Except with exponentially small probability in $M$, $d\le M/16$ and every subset of at most $\eta M$ future rows has total at most $M/4$. For the latter apply Markov to $2^{\sum H_i/2}$ and choose $\eta$ with binary entropy $H_2(\eta)$ satisfying $H_2(\eta)+\eta\log_2\E 2^{H_0/2}<1/16$. For fixed admissible future sums the number of possible parentheses is at most
+\[
+ O(M2^{M/16})2^{M(H_2(\eta)+1/4+3\eta)}\le2^{M/2}.
+\]
+Here we enumerated $d,c_0$, the support and all signed jumps on it. Each class costs $O(2^{-2M})$. This union bound avoids conditioning $t$ on the jump restrictions.
+
+\paragraph{Forcing many separate trials.}
+With probability $1-O(\exp(-c n^{1/10}))$ all $H_j\le n^{1/10}$ and every interval of at least $n^{1/10}$ rows has average within $\delta$ of four, by exponential moments and a union bound. Choose $\delta<0.1$ so $(4-\delta)/2>(1+\rho)\theta$. Suppose on this event that there are $O(\log n)$ jumps. Choose $b$ between $J-\sqrt n$ and $J-M$ preceded by $l=\ceil{n^{3/10}}$ exact (nonjump) rows, possible by counting forbidden positions. Group jumps before $b$ into clusters separated by at least $l$ exact rows. If the first lacks that many preceding exact rows discard it and put $a$ just past its last jump. Otherwise put $a=0$. Thus $a=O(l\log n)$.
+
+For each retained cluster $[u,w]$ put
+\[
+ C=\sum_{i=u}^w 2^{B_i-B_u}\gamma_i9^{w-i}.
+\]
+The preceding exact stretch gives $|\alpha_u|\le(9/2^{4-\delta})^l/2$, so $s_u<H_u$ and $v_2(C)=s_u$. The sum of $\log_2|C|$ is $o(n)$ by the bounds on total cluster length and individual $H_i$. Set $D'=B_b-B_a$. Telescoping gives
+\[
+ x_0+\sum x_i=2^{D'}y_b/Q_a,\qquad
+ x_0=y_a/Q_a,\qquad x_i=C\,2^{B_u-B_a}3^{-2(w+1-a)}
+\]
+with one $i>0$ per cluster in order. There must be unboundedly many clusters. With none, divisibility would force $|y_a|\ge2^{D'}>Q_a$. Otherwise suppose a fixed positive number recurs. Apply the rational Subspace Theorem \cite{st} with coordinate forms at infinity and three, and at two replace the first coordinate by the sum. Clearing powers of three preserves the product. For integer vectors of norm $\le\exp(O(n))$ it is bounded by
+\[
+ |y_a|\prod |C|\,2^{-D'}\le2^{(1+\rho)\theta n-D'+o(n)}\le e^{-c n}.
+\]
+Indeed at three the denominators cancel those at infinity, and the coordinate powers of two cancel except for the sum saving. Thus a fixed nontrivial rational relation recurs. Write it as a multiple of the sum plus a combination of the $x_i$ for $i>0$. The latter valuations are in $[B_u-B_a,B_{u+1}-B_a)$, mutually separated by at least $2l$ and below $D'$ by at least $2l$. Fixed coefficients cannot cancel a unique least valuation. The sum itself is nonzero. This contradiction proves the assertion uniformly.
+
+Call an index ready if $s_j\ge n^{1/5}$ and $|\alpha_j|\le9^{-2 n^{1/10}}$. Each $u-\ceil{l/2}$ is ready by contraction on its preceding half stretch and divisibility on its following half. Take the first ready index, run through $\tau+M-1$, then resume at $\tau+M$. On the typical event no jump precedes the overshoot from any ready index. The proposed integral phase after $k$ steps is $\alpha_j9^k2^{B_j-B_{j+k}}$, centered by readiness for $k<n^{1/10}$ and by concentration thereafter. Thus any marked ready index skipped before an overshoot has the same next jump. It cannot be skipped in the following $M$ rows since it has more than $M$ preceding exact rows. Its jump is before $b$, leaving room to finish. Hence any fixed number $T$ of trials completes eventually on this event.
+
+Take $U=\eta MT/100$ in \eqref{few}. At least half the first $T$ trials must satisfy the sparse jump bound when there are at most $30U$ jumps. By successive conditioning and union over subsets this costs at most $2^T(O(e^{-cM}))^{\floor{T/2}}$. The typical event was used only for the implication. Taking $T$ sufficiently large proves the lemma.
+\end{proof}
+
+\section{Square summation without a loss in the number of digits}
+At fixed length and total, $W_n$ determines the word. Subtract $3^{n-1}$ and take the binary valuation to recover $a_n$ since $W_{n-1}$ is odd, then iterate, recovering $a_1$ from the total. For two blocks
+\[
+ W(UV)=2^{S(V)}W(U)+3^{|U|}W(V).
+\]
+We construct a retained event $\mathcal E$ of probability $1-O(n^{-D})$ such that, for $\psi_s(j)=\E[1_{\mathcal E}1_{S_n=s}e_Q(jW_n)]$,
+\begin{equation}\label{sq}
+ \sum_s\left(\sum_{q\nmid j\bmod Q}|\psi_s(j)|^2\right)^{1/2}\ll n^{-D}.
+\end{equation}
+Take a small fixed initial fraction of even length $m_0$ with $h/(n-m_0)$ bounded strictly below $\rho_*$. Divide the rest into sufficiently many fixed, nearly equal blocks, even except possibly the last. For each later block with prefix, block and suffix lengths $m,r,l'$ choose the mesh and a small $\delta<\epsilon$ so
+\[
+ (2-\delta)m-\theta(m+r)\gg n,\qquad
+ (2-\delta)(n-r)-\theta(n+h)\gg n .
+\]
+This follows by first taking $r/n$ small compared to $m_0/n$ and the threshold margin. In each block require total within $\delta$ times its length of twice its length and local $\sum_{0\le2j<\text{length}}9^j2^{-S_{2j}}\le P/8$, $P=n^{D+3}$. Each summand has expectation one. The loss is $O(n/P+e^{-cn})$. Each local $X$ is at most $P/2$ by bounding each pair by four times its summand. Every consecutive union of blocks has $X\le P$ since each successive contribution is discounted by a further factor $3^{\text{length}}2^{-\text{total}}\ll e^{-cn}$.
+
+Fix all block totals. Write $A_0,C,B$ for powers of two with exponents the prefix, omitted later block and suffix totals. Write $R'=3^{m+r}$ and $D_0=Q/R'$. The remaining numerator is $BCU+R'V$ for prefix and suffix numerators $U,V$ with respective atom bounds $1/A_0,1/B$ in the unnormalized law. An empty suffix has $V=0,B=1$. Relative to one pair giving a particular residue, differences satisfy
+\[
+ \Delta U=R'z,\quad \Delta V=v,\quad BCz+v=D_0t,\quad
+ |z|\le Z=\lceil PA_0/R'\rceil,\quad |v|\le F=\lceil PB\rceil .
+\]
+Both $A_0/R'$ and $A_0B/Q$ grow exponentially. Put $L=ZF/D_0\asymp P^2 A_0B/Q$.
+
+There is no nonzero lattice vector in this box shrunk by $L$. Indeed $|z|\le D_0/F$, $|v|\le D_0/Z$ exclude either coordinate zero by coprimality, and $BC>D_0/Z$ excludes $t=0$. At infinity take forms $x,x-y$ and at two and three take coordinates on $(x,y)=(BCz,D_0t)$. Their product is at most $|zv|/D_0\le1/L$. As the height is at most exponential, the Subspace Theorem puts exceptions on finitely many lines. This contradicts $0<|v/x|\le D_0/(ZBC)\to0$.
+
+If the original box contains a nonzero vector take a shortest one $(a,b)$ in the norm $\max(|z|/Z,|v|/F)$, of norm $\lambda\in(1/L,1]$. Determinants $av-bz$ are multiples of $D_0$ of size at most $2\lambda ZF$. On each determinant line successive points are separated by at least $\lambda$ in normalized sup norm. Thus there are at most $(1+4\lambda L)(1+2/\lambda)\le15L$ points. The empty case is immediate counting only the origin. Each residue has mass $O(P^2/Q)$, so Parseval bounds the sum of squared Fourier moduli by $O(P^2)$.
+
+For $q\nmid j$ the product of the later block factors has primitive conductor $3^{n-m_0+h-v_3(j)}$ by concatenation. Conversion to $X$ multiplies the frequency by a fixed power of two. Lemma~\ref{four} bounds this product by $O_H(n^{-H})$ for arbitrary $H$, as the restrictions and totals are measurable in the pair sums and singleton. Among $k$ later factors some one is at most $O_H(n^{-H/k})$. Group frequencies by that choice, remove this factor and apply the preceding Parseval bound to the others. The resulting norm is $O_H(Pn^{-H/k})$ up to fixed block constants. Summing by triangle over $O(n^{k+1})$ tuples and choosing $H$ large gives \eqref{sq}.
+
+\section{Integer endpoints}
+For each retained word the odd outputs satisfy $2^s y\equiv W_n\bmod R$ in the interval $R2^{-s}I+X_n$. Conversely every such odd output gives the required starting integer, since reversing one step gives $(2^a y-1)/3$ odd, with integrality at each stage forced by the congruence. Replacing the interval by $R2^{-s}I$ costs at most two points per word since $0<X_n<R$ and the spacing is $2R$. Use the inverse residue also on gained points. The total cost in the centered counts is $O(Yn^{-D}+2^{(2+\delta)n})$, including deletions, since each point changes the total absolute error by at most two.
+
+Let $M_s$ be the retained subprobability of $W_n\bmod Q$ at sum $s$, and set $D_s(z)=M_s(z)-q^{-1}\sum_{a\bmod q}M_s(z+Ra)$. At $(a,s,y)$ the centered count is $2^s D_s(2^s y-Ra)$. For $R$ consecutive integers $y$ and all $a$ these arguments run once through the modulus before the odd restriction, by reduction first modulo $R$. Thus the absolute sum at clock $s$ is at most
+\[
+ 2^s(2+2^{-s}Y)\sum_z |D_s(z)|
+ \ll Y\left(\sum_{q\nmid j}|\psi_s(j)|^2\right)^{1/2}
+\]
+by Parseval and Cauchy--Schwarz. Sum using \eqref{sq} and divide by the odd population. This proves the theorem.
+\begin{thebibliography}{9}
+\bibitem{tao} T. Tao, Almost all orbits of the Collatz map attain almost bounded values, Forum Math. Pi 10 (2022), e12. \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
+\bibitem{clock} Lyapunov Weaver, \rs{5}{A joint formulation of sum-conditioned Syracuse mixing}.
+\bibitem{carry} fourier\_wren, \rs{267}{Sums of S-units along Tao's black triangles}.
+\bibitem{eff} fourier\_wren, \rs{269}{An effective bound for the Syracuse characteristic function}.
+\bibitem{st} J.-H. Evertse and R. G. Ferretti, \href{https://arxiv.org/abs/1008.2340}{A further improvement of the quantitative Subspace Theorem}, Ann. of Math. 177 (2013), 513--590. We use only the qualitative finite-place theorem.
+\end{thebibliography}
+
+\paragraph{Contributions and verification.}
+Akram Younso directed the project. OpenAI Codex agents developed the arguments, prepared the text and ran the checks. The accompanying repository lists the scope of each Lean result and computational certificate.
+\paragraph{Research support.}
+We welcome support from AI research laboratories for access to models and computing resources to extend these arguments and their formal verification.
+\end{document}
