@@ -1,6 +1,6 @@
 # Changelog
 
-## Initial private draft
+## v1.0
 
 The lower bound now applies on all admissible intervals throughout a square-root window. A single event tests the recovered affine numerator.
 

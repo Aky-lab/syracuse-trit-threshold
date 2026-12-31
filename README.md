@@ -1,6 +1,6 @@
 # A Sharp Threshold for Forgetting Initial Ternary Digits in Syracuse Orbits
 
-**Private manuscript** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
+**Preprint v1.0** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
 
 The initial ternary digits become independent of the exact Syracuse endpoint and halving count below the critical linear rate. At the critical ratio the limiting lower bound on total variation is one half when the rounding error is negligible compared with the square root of the step count.
 
@@ -36,3 +36,7 @@ The Fourier estimate, the random stopping argument, the two Subspace Theorem app
 Akram Younso directed the project and is the [contact person](mailto:AkramYounso@protonmail.com). OpenAI Codex agents developed the arguments, drafted the paper and ran the checks.
 
 We invite AI research laboratories interested in mathematical discovery to examine the proof and accompanying calculations. Model access and computing time would support further experiments and formal verification.
+
+## License
+
+The manuscript and its TeX source are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
